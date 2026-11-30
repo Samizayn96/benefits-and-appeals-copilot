@@ -250,6 +250,8 @@
   details[open ] summary::after{content:"−"}
   details .a{padding:0 18px 16px;color:var(--muted)}
   details .a p{margin:0}
+  /* Netlify honeypot field: hidden from people, visible to spam bots */
+  .hp{display:none!important}
   /* ---- footer ---- */
   footer{border-top:1px solid var(--line);padding:28px 0 44px;color:var(--muted);font-size:.94rem}
   footer ul{margin:8px 0 8px 18px;padding:0}
@@ -293,6 +295,7 @@
     <a class="navlink" href="#appeals">Appeals</a>
     <a class="navlink" href="#letter">Letter builder</a>
     <a class="navlink" href="#faq">Questions</a>
+    <a class="navlink" href="#contact">Contact</a>
     <a href="#checker" class="cta">Check what you may be missing</a>
   </div>
 </nav>
@@ -310,6 +313,7 @@
     <a href="#letter">Letter builder <small>Step 4</small></a>
     <a href="#faq">Questions <small>Step 5</small></a>
     <a href="#common-questions">Common questions <small>Guides</small></a>
+    <a href="#contact">Contact <small>Get in touch</small></a>
   </nav>
   <p class="drawer-note">Free to use. Nothing you enter is saved or sent.</p>
 </aside>
@@ -747,6 +751,51 @@
         <p>£86.45 a week in 2026/27 if you care for someone for 35 hours a week or more and earn £204 a week or less. How it affects other benefits.</p>
         <p><a href="can-i-claim-carers-allowance.html">Read the Carer's Allowance guide</a></p>
       </article>
+    </div>
+  </div>
+</section>
+<!-- ============ CONTACT ============ -->
+<section id="contact" class="reveal">
+  <div class="wrap">
+    <p class="eyebrow">Get in touch</p>
+    <h2>Contact us</h2>
+    <p class="sub">Use this form for feedback about the Copilot, to report a wrong rate or a broken link, or if you are a council, charity or housing association and want a version for your residents. It is not for personal benefit advice. For help with your own claim or appeal, contact Citizens Advice or the DWP. Nothing you enter in the checker on this page is sent; only what you type in this form is sent.</p>
+
+    <div class="tool">
+      <form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="contact" />
+        <p class="hp">
+          <label>Do not fill this in if you are a person: <input name="bot-field" /></label>
+        </p>
+        <div class="fields">
+          <div class="field">
+            <label for="contactName">Your name</label>
+            <input id="contactName" name="name" type="text" autocomplete="name" placeholder="Your name" />
+          </div>
+          <div class="field">
+            <label for="contactEmail">Your email</label>
+            <input id="contactEmail" name="email" type="email" autocomplete="email" placeholder="you@example.com" required />
+          </div>
+          <div class="field full">
+            <label for="contactSubject">Subject</label>
+            <select id="contactSubject" name="subject">
+              <option>Feedback</option>
+              <option>Report a wrong rate or broken link</option>
+              <option>Council, charity or housing association</option>
+              <option>Something else</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label for="contactMessage">Your message</label>
+            <textarea id="contactMessage" name="message" placeholder="Tell us what you think, what is wrong, or what you would like a version of this guide for." required></textarea>
+          </div>
+        </div>
+        <div class="toolrow">
+          <button type="submit" class="btn">Send message</button>
+        </div>
+      </form>
+      <p class="hint" style="margin-top:14px">Prefer email? Write to us at <a href="mailto:benefitsappealscopilot@gmail.com">benefitsappealscopilot@gmail.com</a>.</p>
+      <p class="hint">Your name, email and message are sent only so your message can be answered. They are not shared or sold.</p>
     </div>
   </div>
 </section>
