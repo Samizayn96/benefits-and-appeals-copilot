@@ -62,75 +62,107 @@
 <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;700;800&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
+
   :root{
     color-scheme: light dark;
-    --bg:#fbfbf7; --panel:#ffffff; --panel2:#eef4f0; --ink:#182420; --muted:#54635b;
-    --line:#d9e0d9; --teal:#0d4f44; --teal-ink:#ffffff; --teal-soft:#e3efe9;
-    --gold:#a96f14; --gold-soft:#fbf0d7; --red:#9c2b1e; --red-soft:#fbeae7;
-    --shadow:0 1px 2px rgba(20,35,30,.06),0 8px 28px rgba(20,35,30,.06);
-    --radius:14px;
+    --bg:#f7f8f5; --panel:#ffffff; --panel2:#eef4f0; --ink:#16241f; --muted:#4e5f57;
+    --line:#dde4dc; --teal:#0b4f43; --teal2:#0e6b5a; --teal-ink:#ffffff; --teal-soft:#e2efe9;
+    --gold:#9a6510; --gold-soft:#fdf1d7; --gold-line:#e8cf9a;
+    --red:#8f2718; --red-soft:#fbeae7;
+    --shadow:0 1px 2px rgba(20,35,30,.06),0 10px 30px rgba(20,35,30,.07);
+    --shadow-lg:0 2px 6px rgba(20,35,30,.08),0 18px 44px rgba(20,35,30,.12);
+    --radius:16px;
   }
   @media (prefers-color-scheme: dark){
     :root{
-      --bg:#0f1512; --panel:#18201b; --panel2:#1c2721; --ink:#edf3ee; --muted:#a9bab0;
-      --line:#2c3a32; --teal:#63c7ae; --teal-ink:#0b1a15; --teal-soft:#1d2f28;
-      --gold:#e3b356; --gold-soft:#2c2413; --red:#f09284; --red-soft:#331b17;
-      --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 28px rgba(0,0,0,.35);
+      --bg:#0e1411; --panel:#17201b; --panel2:#1b2721; --ink:#edf3ee; --muted:#a9bab0;
+      --line:#2b3a31; --teal:#5fc7ac; --teal2:#7ed6bd; --teal-ink:#0a1a14; --teal-soft:#1d2f28;
+      --gold:#e3b356; --gold-soft:#2c2413; --gold-line:#57451f;
+      --red:#f09284; --red-soft:#331b17;
+      --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px rgba(0,0,0,.35);
+      --shadow-lg:0 2px 6px rgba(0,0,0,.5),0 18px 44px rgba(0,0,0,.45);
     }
   }
   *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
-  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Public Sans",system-ui,-apple-system,Segoe UI,sans-serif;font-size:17px;line-height:1.6}
+  html{scroll-behavior:smooth;scroll-padding-top:84px}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *,*::before,*::after{transition:none!important;animation:none!important} }
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.62;overflow-x:hidden}
   h1,h2,h3{font-family:"Bitter",Georgia,serif;line-height:1.18;margin:0}
-  a{color:var(--teal);text-underline-offset:3px}
+  a{color:var(--teal2);text-underline-offset:3px}
+  a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:6px}
   button,select,input,textarea{font:inherit;color:inherit}
-  button,select,input:not([type="radio"]),textarea{ min-height:44px }
+  button,select,input:not([type="radio"]),textarea{min-height:44px}
   .wrap{max-width:1060px;margin:0 auto;padding:0 20px}
-  /* nav */
-  nav.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
-  nav.top .wrap{display:flex;gap:6px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
-  nav.top a{display:inline-flex;align-items:center;min-height:38px;padding:6px 12px;border-radius:999px;text-decoration:none;font-weight:600;font-size:.92rem;color:var(--ink)}
-  nav.top a:hover{background:var(--teal-soft)}
-  nav.top a.cta{background:var(--teal);color:var(--teal-ink)}
-  /* hero */
-  header.hero{padding:44px 0 10px}
-  .kicker{font-weight:700;letter-spacing:.02em;color:var(--gold);font-size:.95rem;margin:0 0 12px}
-  h1{font-size:clamp(2rem,5.2vw,3.3rem);font-weight:800;max-width:18ch}
-  .lede{font-size:1.16rem;color:var(--muted);max-width:62ch;margin:16px 0 0}
-  .hero-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:28px 0 8px}
-  .fact{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
-  .fact b{display:block;font-family:"Bitter",serif;font-size:1.35rem;color:var(--teal)}
-  .fact span{color:var(--muted);font-size:.94rem}
-  .notice{border:1px solid var(--line);border-left:5px solid var(--gold);background:var(--gold-soft);border-radius:10px;padding:14px 16px;margin:22px 0;font-size:.96rem}
-  .notice strong{color:var(--ink)}
-  /* sections */
-  section{padding:34px 0}
+  /* ---- sticky top bar ---- */
+  nav.top{position:sticky;top:0;z-index:50;background:var(--panel);border-bottom:1px solid var(--line);box-shadow:0 1px 10px rgba(20,35,30,.05)}
+  nav.top .wrap{display:flex;align-items:center;gap:4px;padding-top:8px;padding-bottom:8px;overflow-x:auto;scrollbar-width:none}
+  nav.top .wrap::-webkit-scrollbar{display:none}
+  .brand{display:inline-flex;align-items:center;gap:9px;flex:none;text-decoration:none;color:var(--ink);font-family:"Bitter",serif;font-weight:800;font-size:1.02rem;margin-right:6px;white-space:nowrap}
+  .brand .mark{width:34px;height:34px;flex:none;border-radius:10px;background:var(--teal);color:var(--teal-ink);display:inline-flex;align-items:center;justify-content:center;font-size:1.05rem}
+  nav.top a.navlink{display:inline-flex;align-items:center;flex:none;min-height:38px;padding:6px 12px;border-radius:999px;text-decoration:none;font-weight:600;font-size:.92rem;color:var(--ink);white-space:nowrap}
+  nav.top a.navlink:hover{background:var(--teal-soft)}
+  nav.top a.navlink.active{background:var(--teal-soft);color:var(--teal)}
+  nav.top a.cta{flex:none;background:var(--teal);color:var(--teal-ink);border-radius:999px;padding:8px 16px;min-height:38px;display:inline-flex;align-items:center;font-weight:700;font-size:.92rem;text-decoration:none;white-space:nowrap}
+  /* ---- hero ---- */
+  header.hero{padding:0 0 8px;background:linear-gradient(180deg,#0b4f43 0%,#0d5f51 58%,#10705f 100%);color:#fff}
+  @media (prefers-color-scheme: dark){ header.hero{background:linear-gradient(180deg,#123129 0%,#153d32 60%,#17473a 100%)} }
+  header.hero .wrap{padding-top:46px;padding-bottom:34px}
+  .kicker{font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#f2d38a;font-size:.85rem;margin:0 0 14px}
+  header.hero h1{font-size:clamp(2rem,6vw,3.4rem);font-weight:800;max-width:20ch;color:#fff}
+  .lede{font-size:1.16rem;color:#dcebe5;max-width:62ch;margin:16px 0 0}
+  .hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:12px 24px;border-radius:12px;border:none;background:var(--teal);color:var(--teal-ink);font-weight:700;cursor:pointer;text-decoration:none;box-shadow:var(--shadow)}
+  .btn:hover{filter:brightness(1.06)}
+  .btn:active{transform:translateY(1px)}
+  .btn.secondary{background:var(--panel);color:var(--teal);border:1.5px solid var(--teal)}
+  .btn.light{background:#fff;color:#0b4f43}
+  .btn.ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.65);box-shadow:none}
+  .trust{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px;color:#cfe4dc;font-size:.93rem;font-weight:600}
+  .trust span::before{content:"✓ ";color:#f2d38a;font-weight:800}
+  .hero-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:30px 0 4px}
+  .fact{background:rgba(255,255,255,.96);border:1px solid rgba(255,255,255,.4);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+  .fact b{display:block;font-family:"Bitter",serif;font-size:1.4rem;color:var(--teal)}
+  .fact span{color:#42544c;font-size:.94rem}
+  .notice{border:1px solid var(--gold-line);border-left:5px solid var(--gold);background:var(--gold-soft);border-radius:12px;padding:16px 18px;margin:22px 0;font-size:.96rem;color:var(--ink)}
+  /* ---- sections ---- */
+  section{padding:40px 0}
   section h2{font-size:clamp(1.5rem,3.4vw,2.05rem);margin-bottom:8px}
-  .sub{color:var(--muted);max-width:66ch;margin:0 0 20px}
-  /* checker */
-  .checker{background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:22px}
-  .q{padding:16px 0;border-top:1px solid var(--line)}
+  .eyebrow{font-size:.82rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--gold);margin:0 0 6px}
+  .sub{color:var(--muted);max-width:68ch;margin:0 0 20px}
+  /* ---- checker stepper ---- */
+  .checker{background:var(--panel);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow-lg);padding:24px}
+  .progress-wrap{margin-bottom:6px}
+  .progress-label{display:flex;justify-content:space-between;gap:10px;font-weight:700;font-size:.92rem;color:var(--muted);margin-bottom:8px}
+  .progress-label b{color:var(--teal)}
+  .progress{height:10px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);overflow:hidden}
+  .progress i{display:block;height:100%;width:10%;background:linear-gradient(90deg,var(--teal2),var(--teal));border-radius:999px;transition:width .35s ease}
+  .q{padding:20px 0 8px;border-top:1px solid var(--line)}
   .q:first-of-type{border-top:none}
-  .q legend,.q .qlabel{font-weight:700;margin-bottom:10px;display:block}
+  .q legend,.q .qlabel{font-weight:700;margin-bottom:12px;display:block;font-size:1.08rem}
   fieldset{border:none;margin:0;padding:0}
+  .checker.step-mode .q{display:none}
+  .checker.step-mode .q.active{display:block;animation:fadein .3s ease}
+  @keyframes fadein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
   .opts{display:flex;flex-wrap:wrap;gap:8px}
-  .opt{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:6px 15px 6px 11px;border:1.5px solid var(--line);border-radius:999px;background:var(--panel)}
+  .opt{display:inline-flex;align-items:center;gap:9px;min-height:48px;padding:6px 16px 6px 11px;border:1.5px solid var(--line);border-radius:999px;background:var(--panel);cursor:pointer;transition:border-color .15s,background .15s}
+  .opt:hover{border-color:var(--teal)}
   .opt input{width:20px;height:20px;flex:none;margin:0;accent-color:var(--teal);cursor:pointer}
   .opt label{display:inline-flex;align-items:center;min-height:32px;cursor:pointer;font-weight:500}
   .opt:has(input:checked){background:var(--teal-soft);border-color:var(--teal)}
   .opt:has(input:checked) label{font-weight:700}
   .opt input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:11px 22px;border-radius:10px;border:none;background:var(--teal);color:var(--teal-ink);font-weight:700;cursor:pointer;text-decoration:none}
-  .btn.secondary{background:var(--panel);color:var(--teal);border:1.5px solid var(--teal)}
-  .btn:active{transform:translateY(1px)}
+  .step-nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+  .step-nav .spacer{flex:1}
+  .toolrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center}
+  .hint{color:var(--muted);font-size:.9rem}
   #results{margin-top:20px;display:none}
   #results.show{display:block}
-  .result-card{border:1px solid var(--line);border-left:5px solid var(--teal);border-radius:10px;padding:16px 18px;margin:10px 0;background:var(--panel2)}
+  .result-count{display:inline-block;background:var(--teal);color:var(--teal-ink);border-radius:999px;padding:4px 14px;font-weight:700;font-size:.92rem;margin-bottom:6px}
+  .result-card{border:1px solid var(--line);border-left:5px solid var(--teal);border-radius:12px;padding:16px 18px;margin:10px 0;background:var(--panel2)}
   .result-card h3{font-size:1.12rem;margin-bottom:4px}
   .result-card p{margin:4px 0;color:var(--muted)}
   .result-card .why{color:var(--ink);font-size:.95rem}
-  /* benefits grid */
+  /* ---- benefits grid / accordion ---- */
   .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
   .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
   .card h3{font-size:1.22rem;margin-bottom:6px}
@@ -141,45 +173,60 @@
   .card ul{margin:8px 0 8px 18px;padding:0;color:var(--muted)}
   .card li{margin:3px 0}
   .amount{font-family:"Bitter",serif;font-size:1.25rem;color:var(--teal);font-weight:700}
-  /* table */
-  .tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel)}
+  .card.acc h3{cursor:pointer;display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding-right:2px}
+  .card.acc h3 .chev{flex:none;width:30px;height:30px;border-radius:50%;background:var(--teal-soft);color:var(--teal);display:inline-flex;align-items:center;justify-content:center;font-size:1rem;transition:transform .25s ease;margin-top:1px}
+  .card.acc.open h3 .chev{transform:rotate(180deg)}
+  .card.acc .card-body{display:none}
+  .card.acc.open .card-body{display:block;animation:fadein .25s ease}
+  .expand-row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+  .mini-btn{background:var(--panel);color:var(--teal);border:1.5px solid var(--teal);border-radius:999px;padding:8px 16px;min-height:40px;font-weight:700;cursor:pointer;font-size:.92rem}
+  /* ---- table ---- */
+  .tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);box-shadow:var(--shadow)}
   table{border-collapse:collapse;width:100%;min-width:520px}
   th,td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:top}
   th{font-family:"Bitter",serif;background:var(--panel2)}
   tr:last-child td{border-bottom:none}
   td.num{font-weight:700;white-space:nowrap}
-  /* timeline */
+  /* ---- appeals timeline ---- */
   .steps{list-style:none;margin:0;padding:0;counter-reset:step}
-  .steps li{position:relative;padding:0 0 26px 58px}
-  .steps li::before{counter-increment:step;content:counter(step);position:absolute;left:0;top:0;width:42px;height:42px;border-radius:50%;background:var(--teal);color:var(--teal-ink);display:flex;align-items:center;justify-content:center;font-family:"Bitter",serif;font-weight:800;font-size:1.15rem}
-  .steps li::after{content:"";position:absolute;left:20px;top:48px;bottom:2px;width:2px;background:var(--line)}
+  .steps li{position:relative;padding:0 0 22px 64px}
+  .steps li::before{counter-increment:step;content:counter(step);position:absolute;left:0;top:0;width:46px;height:46px;border-radius:50%;background:var(--teal);color:var(--teal-ink);display:flex;align-items:center;justify-content:center;font-family:"Bitter",serif;font-weight:800;font-size:1.2rem;box-shadow:var(--shadow);z-index:1}
+  .steps li::after{content:"";position:absolute;left:22px;top:52px;bottom:2px;width:3px;background:linear-gradient(var(--teal),var(--line));border-radius:2px}
   .steps li:last-child::after{display:none}
+  .steps li .step-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow)}
   .steps h3{font-size:1.18rem;margin-bottom:4px}
   .steps p{margin:4px 0;color:var(--muted);max-width:68ch}
   .deadline{display:inline-block;background:var(--red-soft);color:var(--red);font-weight:700;border-radius:8px;padding:2px 10px;font-size:.9rem}
-  /* tools */
-  .tool{background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:22px;margin-bottom:16px}
-  .tool h3{font-size:1.25rem;margin-bottom:6px}
-  .fields{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+  /* ---- tools ---- */
+  .tool{background:var(--panel);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow-lg);padding:24px;margin-bottom:18px}
+  .tool h3{font-size:1.28rem;margin-bottom:6px}
+  .tool-head{display:flex;gap:14px;align-items:flex-start;margin-bottom:4px}
+  .tool-num{flex:none;width:42px;height:42px;border-radius:12px;background:var(--teal-soft);color:var(--teal);display:flex;align-items:center;justify-content:center;font-family:"Bitter",serif;font-weight:800;font-size:1.15rem}
+  .fields{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
   .field{display:flex;flex-direction:column;gap:5px}
   .field.full{grid-column:1/-1}
   .field label{font-weight:600;font-size:.94rem}
-  .field input,.field textarea,.field select{border:1.5px solid var(--line);border-radius:9px;padding:10px 12px;background:var(--panel);width:100%}
+  .field input,.field textarea,.field select{border:1.5px solid var(--line);border-radius:10px;padding:11px 12px;background:var(--panel);width:100%}
+  .field input:focus,.field textarea:focus,.field select:focus{border-color:var(--teal);outline:3px solid var(--gold);outline-offset:1px}
   textarea{min-height:96px;resize:vertical}
-  #letterOut{white-space:pre-wrap;background:var(--panel2);border:1px dashed var(--line);border-radius:10px;padding:16px;margin-top:14px;display:none;font-size:.96rem}
+  #letterOut{white-space:pre-wrap;background:var(--panel2);border:1px dashed var(--line);border-radius:12px;padding:18px;margin-top:14px;display:none;font-size:.96rem}
   #letterOut.show{display:block}
-  .toolrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center}
-  .hint{color:var(--muted);font-size:.9rem}
-  #deadlineOut{margin-top:12px;font-weight:600;display:none}
+  #deadlineOut{margin-top:14px;font-weight:600;display:none;background:var(--teal-soft);border-radius:12px;padding:14px 16px}
   #deadlineOut.show{display:block}
-  /* faq */
-  details{background:var(--panel);border:1px solid var(--line);border-radius:12px;margin:9px 0}
-  summary{cursor:pointer;padding:15px 18px;font-weight:700;min-height:48px;display:flex;align-items:center}
+  /* ---- faq ---- */
+  details{background:var(--panel);border:1px solid var(--line);border-radius:14px;margin:9px 0;box-shadow:var(--shadow)}
+  details[open ]{border-color:var(--teal)}
+  summary{cursor:pointer;padding:16px 18px;font-weight:700;min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:12px;list-style:none}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"＋";flex:none;width:30px;height:30px;border-radius:50%;background:var(--teal-soft);color:var(--teal);display:inline-flex;align-items:center;justify-content:center;font-size:1.05rem}
+  details[open ] summary::after{content:"−"}
   details .a{padding:0 18px 16px;color:var(--muted)}
   details .a p{margin:0}
-  /* footer */
+  /* ---- footer ---- */
   footer{border-top:1px solid var(--line);padding:28px 0 44px;color:var(--muted);font-size:.94rem}
   footer ul{margin:8px 0 8px 18px;padding:0}
+  html.js .reveal{opacity:0;transform:translateY(10px);transition:opacity .5s ease,transform .5s ease}
+  html.js .reveal.in{opacity:1;transform:none}
   @media (max-width:720px){
     .hero-facts{grid-template-columns:1fr}
     .grid{grid-template-columns:1fr}
@@ -191,19 +238,27 @@
     table tr:last-child{border-bottom:none}
     table td{display:block;border-bottom:none;padding:3px 16px}
     body{font-size:16px}
-    header.hero{padding-top:28px}
+    header.hero .wrap{padding-top:32px}
+    .checker,.tool{padding:18px}
+    .steps li{padding-left:56px}
+    .steps li::before{width:40px;height:40px}
+    .steps li::after{left:19px}
+    nav.top a.navlink{padding:6px 10px}
   }
+
 </style>
 </head>
-<body>
+<body id="top">
 
 <nav class="top" aria-label="On this page">
   <div class="wrap">
+    <a class="brand" href="#top"><span class="mark" aria-hidden="true">✓</span>Benefits &amp; Appeals Copilot</a>
+    <a class="navlink" href="#checker">Checker</a>
+    <a class="navlink" href="#benefits">Benefits</a>
+    <a class="navlink" href="#appeals">Appeals</a>
+    <a class="navlink" href="#letter">Letter builder</a>
+    <a class="navlink" href="#faq">Questions</a>
     <a href="#checker" class="cta">Check what you may be missing</a>
-    <a href="#benefits">Benefits explained</a>
-    <a href="#appeals">Appeal a decision</a>
-    <a href="#letter">Letter builder</a>
-    <a href="#faq">Questions &amp; answers</a>
   </div>
 </nav>
 
@@ -212,6 +267,11 @@
     <p class="kicker">UK benefits, in plain English</p>
     <h1>Benefits you may be missing, and how to appeal when a decision is wrong</h1>
     <p class="lede">Answer a few questions to see which benefits are worth checking for your situation. Then, if you have already been turned down, follow the exact steps, deadlines and wording to challenge the decision, first with mandatory reconsideration and then at an independent tribunal.</p>
+    <div class="hero-ctas">
+      <a class="btn light" href="#checker">Check what you may be missing →</a>
+      <a class="btn ghost" href="#appeals">How to appeal a decision</a>
+    </div>
+    <p class="trust"><span>Free to use</span><span>Nothing you enter is saved or sent</span><span>Plain English, with GOV.UK sources</span></p>
     <div class="hero-facts">
       <div class="fact"><b>£16,000</b><span>The savings limit for Universal Credit. Above it, you usually cannot claim, but PIP, Attendance Allowance and Carer's Allowance work differently.</span></div>
       <div class="fact"><b>1 month</b><span>How long you normally have to ask for mandatory reconsideration, and then to appeal to the tribunal. Missing it can still be fixable, but act fast.</span></div>
@@ -225,8 +285,9 @@
 
 <main>
 <!-- ============ CHECKER ============ -->
-<section id="checker">
+<section id="checker" class="reveal">
   <div class="wrap">
+    <p class="eyebrow">Step 1 · Checker</p>
     <h2>1. Check what you may be missing</h2>
     <p class="sub">Ten questions, about two minutes. It now covers family help and household bills too: Healthy Start, free school meals, the Warm Home Discount, and cheaper water and broadband social tariffs, as well as the main benefits. Nothing you enter leaves this page, and the result is a shortlist to check properly, not a promise that you will get a benefit. For an exact amount, use one of the free benefits calculators recommended on GOV.UK, such as entitledto or Turn2us.</p>
 
@@ -330,8 +391,9 @@
 </section>
 
 <!-- ============ BENEFITS ============ -->
-<section id="benefits">
+<section id="benefits" class="reveal">
   <div class="wrap">
+    <p class="eyebrow">Step 2 · Benefits explained</p>
     <h2>2. The main benefits, explained simply</h2>
     <p class="sub">Each one below says who it is for, the rule that catches people out, and where to claim. It includes the family and household-bill help from the checker: Healthy Start, free school meals, the Warm Home Discount and social tariffs. Amounts for Attendance Allowance, Carer's Allowance and Pension Credit are the 2026/27 rates, which apply from April 2026.</p>
 
@@ -473,46 +535,35 @@
 </section>
 
 <!-- ============ APPEALS ============ -->
-<section id="appeals">
+<section id="appeals" class="reveal">
   <div class="wrap">
+    <p class="eyebrow">Step 3 · Appeal a decision</p>
     <h2>3. Been turned down? How to appeal, step by step</h2>
     <p class="sub">You can appeal a decision about benefits such as PIP, Employment and Support Allowance and Universal Credit. It is free, and the tribunal that decides is independent of the government. For most decisions, this is the order you must follow.</p>
 
-    <ol class="steps">
-      <li>
-        <h3>Read your decision letter carefully</h3>
-        <p>Find three things: the date on the letter, exactly what was decided, and whether it says you can appeal straight away or must ask for mandatory reconsideration first. Keep the letter. Every deadline on this page runs from a letter date, not from when you read it.</p>
-      </li>
-      <li>
-        <h3>Ask for mandatory reconsideration <span class="deadline">Within 1 month of the decision letter</span></h3>
+    <ol class="steps"><li><div class="step-card"><h3>Read your decision letter carefully</h3>
+        <p>Find three things: the date on the letter, exactly what was decided, and whether it says you can appeal straight away or must ask for mandatory reconsideration first. Keep the letter. Every deadline on this page runs from a letter date, not from when you read it.</p></div></li><li><div class="step-card"><h3>Ask for mandatory reconsideration <span class="deadline">Within 1 month of the decision letter</span></h3>
         <p>This is asking the DWP or HMRC to look at the decision again. You can do it by phone, in writing, or, for Universal Credit, through your online journal. Say which parts of the decision are wrong, what the correct facts are, and send evidence that supports you, for example medical letters or a diary of how your condition affects you on most days. A different decision maker should look at it, and you will get a Mandatory Reconsideration Notice in writing.</p>
-        <p>Late requests: if you miss the month, explain why. Illness, a hospital stay, or the letter arriving late can be accepted as a good reason, but do not rely on it.</p>
-      </li>
-      <li>
-        <h3>Appeal to the tribunal <span class="deadline">Within 1 month of the Mandatory Reconsideration Notice</span></h3>
+        <p>Late requests: if you miss the month, explain why. Illness, a hospital stay, or the letter arriving late can be accepted as a good reason, but do not rely on it.</p></div></li><li><div class="step-card"><h3>Appeal to the tribunal <span class="deadline">Within 1 month of the Mandatory Reconsideration Notice</span></h3>
         <p>If you still disagree, appeal to the Social Security and Child Support Tribunal, supported by HM Courts and Tribunals Service. You will need your National Insurance number, your Mandatory Reconsideration Notice, and to choose whether you want to attend a hearing in person. Attending lets you explain your case to the judge, and you can take someone with you for support.</p>
         <p>If you appeal late, explain why. The tribunal can accept a late appeal up to 13 months after the Mandatory Reconsideration Notice was sent, if you give your reasons.</p>
-        <p><a href="https://www.gov.uk/challenge-appeal-benefit-decision">Challenge and appeal a benefit decision, step by step, on GOV.UK</a> &nbsp;·&nbsp; <a href="https://www.gov.uk/mandatory-reconsideration/if-you-disagree-with-the-outcome">If you disagree with the mandatory reconsideration outcome</a></p>
-      </li>
-      <li>
-        <h3>Prepare, and know what happens next</h3>
-        <p>Send evidence before the hearing, not on the day if you can avoid it. The tribunal listens to both sides and then decides. If you think the tribunal's decision was wrong for a legal reason, or something went wrong with the process, the decision letter explains how to ask for it to be set aside or to appeal to the Upper Tribunal. Get free advice at this stage, from Citizens Advice or a local welfare rights service.</p>
-      </li>
-    </ol>
+        <p><a href="https://www.gov.uk/challenge-appeal-benefit-decision">Challenge and appeal a benefit decision, step by step, on GOV.UK</a> &nbsp;·&nbsp; <a href="https://www.gov.uk/mandatory-reconsideration/if-you-disagree-with-the-outcome">If you disagree with the mandatory reconsideration outcome</a></p></div></li><li><div class="step-card"><h3>Prepare, and know what happens next</h3>
+        <p>Send evidence before the hearing, not on the day if you can avoid it. The tribunal listens to both sides and then decides. If you think the tribunal's decision was wrong for a legal reason, or something went wrong with the process, the decision letter explains how to ask for it to be set aside or to appeal to the Upper Tribunal. Get free advice at this stage, from Citizens Advice or a local welfare rights service.</p></div></li></ol>
 
     <div class="notice" role="note"><strong>Housing Benefit is different:</strong> mandatory reconsideration does not apply to Housing Benefit or Council Tax Support in the same way. For those, ask your local council to look at the decision again, then appeal if you still disagree. Your decision letter will say how.</div>
   </div>
 </section>
 
 <!-- ============ TOOLS ============ -->
-<section id="letter">
+<section id="letter" class="reveal">
   <div class="wrap">
+    <p class="eyebrow">Step 4 · Tools</p>
     <h2>4. Tools to help you act today</h2>
     <p class="sub">Both tools run on this page only. Nothing is saved, sent or stored, so write down or download what you make before you close the page.</p>
 
     <div class="tool">
-      <h3>Deadline calculator</h3>
-      <p class="hint">Enter the date on your decision letter. Your mandatory reconsideration deadline is normally one month from that date.</p>
+      <div class="tool-head"><span class="tool-num" aria-hidden="true">1</span><div><h3>Deadline calculator</h3>
+      <p class="hint">Enter the date on your decision letter. Your mandatory reconsideration deadline is normally one month from that date.</p></div></div>
       <div class="fields">
         <div class="field">
           <label for="decisionDate">Date on your decision letter</label>
@@ -528,8 +579,8 @@
     </div>
 
     <div class="tool">
-      <h3>Mandatory reconsideration letter builder</h3>
-      <p class="hint">Fill in what applies to you, in your own words. Plain, specific and honest beats long and formal. Mention how things are on most days, not just your worst day, and name any evidence you are sending.</p>
+      <div class="tool-head"><span class="tool-num" aria-hidden="true">2</span><div><h3>Mandatory reconsideration letter builder</h3>
+      <p class="hint">Fill in what applies to you, in your own words. Plain, specific and honest beats long and formal. Mention how things are on most days, not just your worst day, and name any evidence you are sending.</p></div></div>
       <div class="fields">
         <div class="field"><label for="fName">Your full name</label><input id="fName" type="text" autocomplete="name" placeholder="e.g. Jane Smith"></div>
         <div class="field"><label for="fBenefit">Benefit the decision is about</label>
@@ -561,8 +612,9 @@
 </section>
 
 <!-- ============ FAQ ============ -->
-<section id="faq">
+<section id="faq" class="reveal">
   <div class="wrap">
+    <p class="eyebrow">Step 5 · Questions</p>
     <h2>5. Questions people ask, answered directly</h2>
     <p class="sub">The same questions people type into Google and ask AI assistants, answered in one or two clear paragraphs each.</p>
 
@@ -597,8 +649,9 @@
 </section>
 
 <!-- ============ COMMON QUESTIONS ============ -->
-<section id="common-questions">
+<section id="common-questions" class="reveal">
   <div class="wrap">
+    <p class="eyebrow">More answers</p>
     <h2>Common questions, answered in full</h2>
     <p class="sub">Longer answers to the questions people ask most, each on its own page so you can read it, share it, or find it in search.</p>
     <div class="grid">
@@ -885,5 +938,153 @@
   });
 })();
 </script>
+
+<script>
+(function(){
+  "use strict";
+  document.documentElement.classList.add('js');
+
+  /* --- reveal on scroll --- */
+  var revealEls = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, {threshold: 0.05});
+    revealEls.forEach(function(el){ io.observe(el); });
+  } else {
+    revealEls.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  /* --- sticky nav active link --- */
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('nav.top a.navlink'));
+  var sections = navLinks.map(function(a){ return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
+  function onScroll(){
+    var pos = window.scrollY + 120, current = sections[0];
+    sections.forEach(function(s){ if (s.offsetTop <= pos) current = s; });
+    navLinks.forEach(function(a){ a.classList.toggle('active', current && a.getAttribute('href') === '#' + current.id); });
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  /* --- checker step-by-step flow --- */
+  var form = document.getElementById('checkerForm');
+  var questions = Array.prototype.slice.call(form.querySelectorAll('fieldset.q'));
+  var submitRow = form.querySelector('.toolrow');
+  var results = document.getElementById('results');
+  if (questions.length === 10 && submitRow) {
+    form.classList.add('step-mode');
+    var wrap = document.createElement('div');
+    wrap.className = 'progress-wrap';
+    wrap.innerHTML = '<div class="progress-label"><span><b id="stepNow">Question 1</b> of 10</span><span id="stepPct">10% complete</span></div>' +
+      '<div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="10" aria-label="Checker progress"><i id="stepBar"></i></div>';
+    form.insertBefore(wrap, questions[0]);
+    var nav = document.createElement('div');
+    nav.className = 'step-nav';
+    nav.innerHTML = '<button type="button" class="btn secondary" id="stepBack">← Back</button>' +
+      '<span class="spacer"></span>' +
+      '<button type="button" class="btn" id="stepNext">Next →</button>';
+    submitRow.parentNode.insertBefore(nav, submitRow);
+    var step = 0;
+    var backBtn = document.getElementById('stepBack');
+    var nextBtn = document.getElementById('stepNext');
+    function showStep(n){
+      step = Math.max(0, Math.min(questions.length - 1, n));
+      questions.forEach(function(q, i){ q.classList.toggle('active', i === step); });
+      document.getElementById('stepNow').textContent = 'Question ' + (step + 1);
+      var pct = Math.round(((step + 1) / questions.length) * 100);
+      document.getElementById('stepPct').textContent = pct + '% complete';
+      var bar = document.getElementById('stepBar');
+      bar.style.width = pct + '%';
+      bar.parentElement.setAttribute('aria-valuenow', String(pct));
+      backBtn.style.visibility = step === 0 ? 'hidden' : 'visible';
+      nextBtn.style.display = step === questions.length - 1 ? 'none' : '';
+      submitRow.style.display = step === questions.length - 1 ? '' : 'none';
+      results.classList.remove('show');
+      questions[step].scrollIntoView && questions[step].scrollIntoView({behavior:'smooth', block:'start'});
+    }
+    backBtn.addEventListener('click', function(){ showStep(step - 1); });
+    nextBtn.addEventListener('click', function(){ showStep(step + 1); });
+    // Tapping an answer advances to the next question (except on the last one)
+    questions.forEach(function(q, i){
+      q.addEventListener('change', function(){
+        if (i < questions.length - 1) { setTimeout(function(){ if (step === i) showStep(i + 1); }, 220); }
+      });
+    });
+    showStep(0);
+    // After submit, jump back to the top of the checker so the shortlist is seen
+    form.addEventListener('submit', function(){
+      setTimeout(function(){
+        var h = document.createElement('div');
+        h.className = 'result-count';
+        if (results.querySelectorAll('.result-card').length) {
+          h.textContent = results.querySelectorAll('.result-card').length + ' to check';
+          var old = results.querySelector('.result-count');
+          if (old) old.remove();
+          results.insertBefore(h, results.firstChild);
+        }
+      }, 0);
+    });
+  }
+
+  /* --- benefits cards accordion --- */
+  var grid = document.querySelector('#benefits .grid');
+  if (grid) {
+    var cards = Array.prototype.slice.call(grid.querySelectorAll('article.card'));
+    var row = document.createElement('div');
+    row.className = 'expand-row';
+    row.innerHTML = '<button type="button" class="mini-btn" id="expandBenefits">Expand all benefits</button>' +
+      '<button type="button" class="mini-btn" id="collapseBenefits">Collapse all</button>';
+    grid.parentNode.insertBefore(row, grid);
+    cards.forEach(function(card, i){
+      card.classList.add('acc');
+      var body = document.createElement('div');
+      body.className = 'card-body';
+      var h3 = card.querySelector('h3');
+      var nodes = [];
+      var n = h3.nextSibling;
+      while (n) { nodes.push(n); n = n.nextSibling; }
+      nodes.forEach(function(node){ body.appendChild(node); });
+      card.appendChild(body);
+      var chev = document.createElement('span');
+      chev.className = 'chev'; chev.setAttribute('aria-hidden','true'); chev.textContent = '▾';
+      h3.appendChild(chev);
+      h3.setAttribute('tabindex','0');
+      h3.setAttribute('role','button');
+      function toggle(){
+        var open = card.classList.toggle('open');
+        h3.setAttribute('aria-expanded', open ? 'true' : 'false');
+      }
+      h3.addEventListener('click', toggle);
+      h3.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
+      var open = i === 0;
+      card.classList.toggle('open', open);
+      h3.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    function setAll(open){
+      cards.forEach(function(card){
+        card.classList.toggle('open', open);
+        card.querySelector('h3').setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+    }
+    document.getElementById('expandBenefits').addEventListener('click', function(){ setAll(true); });
+    document.getElementById('collapseBenefits').addEventListener('click', function(){ setAll(false); });
+  }
+
+  /* --- FAQ expand / collapse all --- */
+  var faq = document.getElementById('faq');
+  if (faq) {
+    var details = Array.prototype.slice.call(faq.querySelectorAll('details'));
+    var frow = document.createElement('div');
+    frow.className = 'expand-row';
+    frow.innerHTML = '<button type="button" class="mini-btn" id="expandFaq">Expand all questions</button>' +
+      '<button type="button" class="mini-btn" id="collapseFaq">Collapse all</button>';
+    var sub = faq.querySelector('.sub');
+    if (sub) sub.parentNode.insertBefore(frow, sub.nextSibling);
+    document.getElementById('expandFaq').addEventListener('click', function(){ details.forEach(function(d){ d.open = true; }); });
+    document.getElementById('collapseFaq').addEventListener('click', function(){ details.forEach(function(d){ d.open = false; }); });
+  }
+})();
+</script>
+
 </body>
 </html>
