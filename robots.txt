@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://benefits-and-appeals-copilot.netlify.app/sitemap.xml
