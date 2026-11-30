@@ -95,10 +95,31 @@
   .wrap{max-width:1060px;margin:0 auto;padding:0 20px}
   /* ---- sticky top bar ---- */
   nav.top{position:sticky;top:0;z-index:50;background:var(--panel);border-bottom:1px solid var(--line);box-shadow:0 1px 10px rgba(20,35,30,.05)}
-  nav.top .wrap{display:flex;align-items:center;gap:4px;padding-top:8px;padding-bottom:8px;overflow-x:auto;scrollbar-width:none}
-  nav.top .wrap::-webkit-scrollbar{display:none}
-  .brand{display:inline-flex;align-items:center;gap:9px;flex:none;text-decoration:none;color:var(--ink);font-family:"Bitter",serif;font-weight:800;font-size:1.02rem;margin-right:6px;white-space:nowrap}
+  nav.top .wrap{display:flex;align-items:center;gap:8px;padding-top:8px;padding-bottom:8px;overflow-x:visible;min-width:0}
+  .menu-btn{flex:none;width:44px;height:44px;border:1.5px solid var(--line);border-radius:10px;background:var(--panel);cursor:pointer;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:0}
+  .menu-btn span{display:block;width:20px;height:2px;border-radius:2px;background:var(--ink)}
+  .menu-btn:hover{background:var(--teal-soft)}
+  .brand{display:inline-flex;align-items:center;gap:9px;flex:1 1 auto;min-width:0;text-decoration:none;color:var(--ink);font-family:"Bitter",serif;font-weight:800;font-size:1.02rem;margin-right:6px}
   .brand .mark{width:34px;height:34px;flex:none;border-radius:10px;background:var(--teal);color:var(--teal-ink);display:inline-flex;align-items:center;justify-content:center;font-size:1.05rem}
+  .brand .brand-text{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+  /* Left side navigation drawer (opened by the hamburger) */
+  .drawer-overlay{position:fixed;inset:0;background:rgba(10,20,16,.55);z-index:90;border:0;padding:0}
+  .drawer-overlay[hidden]{display:none}
+  .drawer{position:fixed;top:0;left:0;bottom:0;width:min(320px,85vw);background:var(--panel);color:var(--ink);z-index:100;box-shadow:var(--shadow-lg);transform:translateX(-102%);transition:transform .25s ease;display:flex;flex-direction:column}
+  .drawer.open{transform:none}
+  .drawer-head{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line)}
+  .drawer-head strong{flex:1;min-width:0;font-family:"Bitter",serif;font-size:1.05rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .drawer-close{flex:none;width:44px;height:44px;border:1.5px solid var(--line);border-radius:10px;background:var(--panel);cursor:pointer;font-size:1.2rem;line-height:1}
+  .drawer nav{display:flex;flex-direction:column;padding:10px}
+  .drawer nav a{display:flex;align-items:center;min-height:48px;padding:10px 14px;border-radius:10px;text-decoration:none;color:var(--ink);font-weight:600}
+  .drawer nav a:hover{background:var(--teal-soft)}
+  .drawer nav a small{margin-left:auto;color:var(--muted);font-weight:500}
+  .drawer .drawer-note{padding:0 24px 20px;color:var(--muted);font-size:.9rem}
+  /* Sticky header must never cover the top of a section or the checker card */
+  section[id],.checker,fieldset.q,#results{scroll-margin-top:76px}
+  /* Floating Netlify badge must never cover page text: keep it out of the way and give the footer room */
+  footer{padding-bottom:140px}
+  #netlify-badge,.netlify-badge,[data-netlify-badge]{display:none!important}
   nav.top a.navlink{display:inline-flex;align-items:center;flex:none;min-height:38px;padding:6px 12px;border-radius:999px;text-decoration:none;font-weight:600;font-size:.92rem;color:var(--ink);white-space:nowrap}
   nav.top a.navlink:hover{background:var(--teal-soft)}
   nav.top a.navlink.active{background:var(--teal-soft);color:var(--teal)}
@@ -243,7 +264,13 @@
     .steps li{padding-left:56px}
     .steps li::before{width:40px;height:40px}
     .steps li::after{left:19px}
-    nav.top a.navlink{padding:6px 10px}
+    nav.top a.navlink{display:none}
+    .brand{font-size:.95rem}
+    nav.top a.cta{padding:8px 12px;font-size:.85rem}
+  }
+  @media (max-width:480px){
+    nav.top a.cta{display:none}
+    .brand{font-size:.92rem}
   }
 
 </style>
@@ -252,7 +279,8 @@
 
 <nav class="top" aria-label="On this page">
   <div class="wrap">
-    <a class="brand" href="#top"><span class="mark" aria-hidden="true">✓</span>Benefits &amp; Appeals Copilot</a>
+    <button type="button" class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span></button>
+    <a class="brand" href="#top"><span class="mark" aria-hidden="true">✓</span><span class="brand-text">Benefits &amp; Appeals Copilot</span></a>
     <a class="navlink" href="#checker">Checker</a>
     <a class="navlink" href="#benefits">Benefits</a>
     <a class="navlink" href="#appeals">Appeals</a>
@@ -261,6 +289,23 @@
     <a href="#checker" class="cta">Check what you may be missing</a>
   </div>
 </nav>
+
+<div class="drawer-overlay" id="drawerOverlay" hidden></div>
+<aside class="drawer" id="drawer" aria-label="Site sections" aria-hidden="true">
+  <div class="drawer-head">
+    <strong>Benefits &amp; Appeals Copilot</strong>
+    <button type="button" class="drawer-close" id="drawerClose" aria-label="Close menu">✕</button>
+  </div>
+  <nav aria-label="Sections">
+    <a href="#checker">Checker <small>Step 1</small></a>
+    <a href="#benefits">Benefits <small>Step 2</small></a>
+    <a href="#appeals">Appeals <small>Step 3</small></a>
+    <a href="#letter">Letter builder <small>Step 4</small></a>
+    <a href="#faq">Questions <small>Step 5</small></a>
+    <a href="#common-questions">Common questions <small>Guides</small></a>
+  </nav>
+  <p class="drawer-note">Free to use. Nothing you enter is saved or sent.</p>
+</aside>
 
 <header class="hero">
   <div class="wrap">
@@ -944,6 +989,38 @@
   "use strict";
   document.documentElement.classList.add('js');
 
+  /* --- hamburger menu: left side navigation drawer --- */
+  var menuBtn = document.getElementById('menuBtn');
+  var drawer = document.getElementById('drawer');
+  var drawerOverlay = document.getElementById('drawerOverlay');
+  var drawerClose = document.getElementById('drawerClose');
+  function setDrawer(open, focusBack){
+    if (!drawer || !menuBtn) return;
+    drawer.classList.toggle('open', open);
+    drawer.setAttribute('aria-hidden', open ? 'false' : 'true');
+    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    if (drawerOverlay) drawerOverlay.hidden = !open;
+    document.body.style.overflow = open ? 'hidden' : '';
+    if (!open && focusBack !== false) menuBtn.focus();
+  }
+  if (menuBtn && drawer) {
+    menuBtn.addEventListener('click', function(){ setDrawer(!drawer.classList.contains('open')); });
+    if (drawerClose) drawerClose.addEventListener('click', function(){ setDrawer(false); });
+    if (drawerOverlay) drawerOverlay.addEventListener('click', function(){ setDrawer(false); });
+    document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && drawer.classList.contains('open')) setDrawer(false); });
+    Array.prototype.slice.call(drawer.querySelectorAll('a[href^="#"]')).forEach(function(a){
+      a.addEventListener('click', function(e){
+        e.preventDefault();
+        var target = document.querySelector(a.getAttribute('href'));
+        setDrawer(false, false);
+        if (target && target.scrollIntoView) {
+          setTimeout(function(){ target.scrollIntoView({behavior: 'smooth', block: 'start'}); }, 60);
+        }
+      });
+    });
+  }
+
   /* --- reveal on scroll --- */
   var revealEls = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window) {
@@ -1000,7 +1077,23 @@
       nextBtn.style.display = step === questions.length - 1 ? 'none' : '';
       submitRow.style.display = step === questions.length - 1 ? '' : 'none';
       results.classList.remove('show');
-      questions[step].scrollIntoView && questions[step].scrollIntoView({behavior:'smooth', block:'start'});
+      /* Keep the checker stable: only nudge the page if the question card is
+         actually hidden under the sticky header or below the viewport.
+         Never force a full scrollIntoView on Next/Back, which jumped the
+         page away from the checker and cut the card off under the header. */
+      try {
+        var headerEl = document.querySelector('nav.top');
+        var headerH = headerEl ? headerEl.offsetHeight : 56;
+        var rect = questions[step].getBoundingClientRect ? questions[step].getBoundingClientRect() : null;
+        if (rect && typeof window.scrollBy === 'function') {
+          var topGap = headerH + 12;
+          if (rect.top < topGap) {
+            window.scrollBy({top: rect.top - topGap, behavior: 'smooth'});
+          } else if (rect.bottom > window.innerHeight - 12) {
+            window.scrollBy({top: rect.bottom - window.innerHeight + 16, behavior: 'smooth'});
+          }
+        }
+      } catch (e) { /* stay on the current question if scrolling is unavailable */ }
     }
     backBtn.addEventListener('click', function(){ showStep(step - 1); });
     nextBtn.addEventListener('click', function(){ showStep(step + 1); });
