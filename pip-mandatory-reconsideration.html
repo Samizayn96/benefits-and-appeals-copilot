@@ -202,7 +202,10 @@
   footer{border-top:1px solid var(--line);padding:28px 0 140px;color:var(--muted);font-size:.94rem}
   footer ul{margin:8px 0 8px 18px;padding:0}
   @media (max-width:720px){
-    /* Question-links nav: one link per line, full width, on phones */
+    /* Question-links nav: one link per line, full width, on phones.
+       Nav is NOT sticky on phones: the tall stacked nav must scroll away
+       with the page, or it pins over the article while scrolling. */
+    nav.top{position:static}
     nav.top .wrap{flex-direction:column;align-items:stretch;gap:8px}
     nav.top a{display:flex;width:100%;min-height:44px;padding:10px 14px;white-space:normal;line-height:1.35}
     .hero-facts{grid-template-columns:1fr}
