@@ -124,8 +124,6 @@
   .drawer .drawer-note{padding:0 24px 20px;color:var(--muted);font-size:.9rem}
   /* Sticky header must never cover the top of a section or the checker card */
   section[id],.checker,fieldset.q,#results{scroll-margin-top:76px}
-  /* Floating Netlify badge must never cover page text: keep it out of the way and give the footer room */
-  footer{padding-bottom:140px}
   #netlify-badge,.netlify-badge,[data-netlify-badge]{display:none!important}
   nav.top a.navlink{display:inline-flex;align-items:center;flex:none;min-height:38px;padding:6px 12px;border-radius:999px;text-decoration:none;font-weight:600;font-size:.92rem;color:var(--ink);white-space:nowrap}
   nav.top a.navlink:hover{background:var(--teal-soft)}
@@ -253,7 +251,7 @@
   /* Netlify honeypot field: hidden from people, visible to spam bots */
   .hp{display:none!important}
   /* ---- footer ---- */
-  footer{border-top:1px solid var(--line);padding:28px 0 44px;color:var(--muted);font-size:.94rem}
+  footer{border-top:1px solid var(--line);padding:28px 0 140px;color:var(--muted);font-size:.94rem}
   footer ul{margin:8px 0 8px 18px;padding:0}
   html.js .reveal{opacity:0;transform:translateY(10px);transition:opacity .5s ease,transform .5s ease}
   html.js .reveal.in{opacity:1;transform:none}
