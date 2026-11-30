@@ -197,9 +197,14 @@
   details .a{padding:0 18px 16px;color:var(--muted)}
   details .a p{margin:0}
   /* footer */
-  footer{border-top:1px solid var(--line);padding:28px 0 44px;color:var(--muted);font-size:.94rem}
+  /* Floating Netlify badge must never cover page text: hide it if it is in the page DOM, and give the footer room so it sits over empty padding */
+  #netlify-badge,.netlify-badge,[data-netlify-badge]{display:none!important}
+  footer{border-top:1px solid var(--line);padding:28px 0 140px;color:var(--muted);font-size:.94rem}
   footer ul{margin:8px 0 8px 18px;padding:0}
   @media (max-width:720px){
+    /* Question-links nav: one link per line, full width, on phones */
+    nav.top .wrap{flex-direction:column;align-items:stretch;gap:8px}
+    nav.top a{display:flex;width:100%;min-height:44px;padding:10px 14px;white-space:normal;line-height:1.35}
     .hero-facts{grid-template-columns:1fr}
     .grid{grid-template-columns:1fr}
     .fields{grid-template-columns:1fr}
