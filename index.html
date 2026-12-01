@@ -190,6 +190,8 @@
   .result-card .why{color:var(--ink);font-size:.95rem}
   /* ---- benefits grid / accordion ---- */
   .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  #common-questions .cq-group{grid-column:1/-1;font-size:1.15rem;color:var(--teal);margin:14px 0 0;padding-bottom:6px;border-bottom:2px solid var(--teal)}
+  #common-questions .cq-group:first-of-type{margin-top:0}
   .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
   .card h3{font-size:1.22rem;margin-bottom:6px}
   .tag{display:inline-block;font-size:.8rem;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--teal-soft);color:var(--teal);margin-bottom:10px}
@@ -709,20 +711,11 @@
     <h2>Common questions, answered in full</h2>
     <p class="sub">Longer answers to the questions people ask most, each on its own page so you can read it, share it, or find it in search.</p>
     <div class="grid">
+      <h3 class="cq-group">PIP</h3>
       <article class="card">
-        <h3>How do I appeal a PIP decision?</h3>
-        <p>Mandatory reconsideration first, within 1 month of your decision letter, then a tribunal appeal within 1 month of the Mandatory Reconsideration Notice. What to include, and what evidence helps.</p>
-        <p><a href="pip-mandatory-reconsideration.html">Read the PIP appeal guide</a></p>
-      </article>
-      <article class="card">
-        <h3>How do I challenge a Universal Credit decision?</h3>
-        <p>Ask for mandatory reconsideration within 1 month, through your journal, by phone or in writing, then appeal to the tribunal if you still disagree.</p>
-        <p><a href="universal-credit-mandatory-reconsideration.html">Read the Universal Credit challenge guide</a></p>
-      </article>
-      <article class="card">
-        <h3>What is the mandatory reconsideration deadline?</h3>
-        <p>Normally 1 month from the date on your decision letter. How the month is counted, what happens if you are late, and the tribunal deadline after it.</p>
-        <p><a href="mandatory-reconsideration-deadline.html">Read the deadline guide</a></p>
+        <h3>How do I claim PIP?</h3>
+        <p>Start your claim by phone on 0800 917 2222, then complete the form called How your disability affects you. What happens next, and what if you are turned down.</p>
+        <p><a href="how-do-i-claim-pip.html">Read the PIP claim guide</a></p>
       </article>
       <article class="card">
         <h3>How much is PIP in 2026/27?</h3>
@@ -735,10 +728,38 @@
         <p><a href="can-i-get-pip-if-i-work.html">Read the PIP and work guide</a></p>
       </article>
       <article class="card">
+        <h3>How do I appeal a PIP decision?</h3>
+        <p>Mandatory reconsideration first, within 1 month of your decision letter, then a tribunal appeal within 1 month of the Mandatory Reconsideration Notice. What to include, and what evidence helps.</p>
+        <p><a href="pip-mandatory-reconsideration.html">Read the PIP appeal guide</a></p>
+      </article>
+      <h3 class="cq-group">Universal Credit</h3>
+      <article class="card">
+        <h3>How much is Universal Credit in 2026?</h3>
+        <p>The standard allowance is £338.58 to £666.97 a month in 2026/27, depending on your age and whether you claim as a couple. Proposed rates from April 2027 are shown separately.</p>
+        <p><a href="universal-credit-rates-2026.html">Read the Universal Credit rates guide</a></p>
+      </article>
+      <article class="card">
+        <h3>How do I challenge a Universal Credit decision?</h3>
+        <p>Ask for mandatory reconsideration within 1 month, through your journal, by phone or in writing, then appeal to the tribunal if you still disagree.</p>
+        <p><a href="universal-credit-mandatory-reconsideration.html">Read the Universal Credit challenge guide</a></p>
+      </article>
+      <h3 class="cq-group">Appeals</h3>
+      <article class="card">
+        <h3>What is the mandatory reconsideration deadline?</h3>
+        <p>Normally 1 month from the date on your decision letter. How the month is counted, what happens if you are late, and the tribunal deadline after it.</p>
+        <p><a href="mandatory-reconsideration-deadline.html">Read the deadline guide</a></p>
+      </article>
+      <article class="card">
         <h3>How long does mandatory reconsideration take?</h3>
         <p>There is no fixed deadline for the DWP to decide, and it usually takes several weeks. What to do while you wait, and what happens next.</p>
         <p><a href="how-long-does-mandatory-reconsideration-take.html">Read the waiting time guide</a></p>
       </article>
+      <article class="card">
+        <h3>How do I appeal to a tribunal?</h3>
+        <p>After mandatory reconsideration, appeal to the Social Security and Child Support Tribunal within 1 month of the Mandatory Reconsideration Notice. Online, or with form SSCS1 by post.</p>
+        <p><a href="how-do-i-appeal-to-a-tribunal.html">Read the tribunal appeal guide</a></p>
+      </article>
+      <h3 class="cq-group">Other benefits</h3>
       <article class="card">
         <h3>What is Attendance Allowance?</h3>
         <p>For people over State Pension age who need help with personal care. £76.70 or £114.60 a week in 2026/27, and not means-tested.</p>
@@ -750,24 +771,9 @@
         <p><a href="can-i-claim-carers-allowance.html">Read the Carer's Allowance guide</a></p>
       </article>
       <article class="card">
-        <h3>How much is Universal Credit in 2026?</h3>
-        <p>The standard allowance is £338.58 to £666.97 a month in 2026/27, depending on your age and whether you claim as a couple. Proposed rates from April 2027 are shown separately.</p>
-        <p><a href="universal-credit-rates-2026.html">Read the Universal Credit rates guide</a></p>
-      </article>
-      <article class="card">
         <h3>What is Pension Credit?</h3>
         <p>It tops up the weekly income of people over State Pension age to £238.00 if you are single, and £363.25 if you are a couple, in 2026/27. Guarantee Credit and Savings Credit explained.</p>
         <p><a href="what-is-pension-credit.html">Read the Pension Credit guide</a></p>
-      </article>
-      <article class="card">
-        <h3>How do I claim PIP?</h3>
-        <p>Start your claim by phone on 0800 917 2222, then complete the form called How your disability affects you. What happens next, and what if you are turned down.</p>
-        <p><a href="how-do-i-claim-pip.html">Read the PIP claim guide</a></p>
-      </article>
-      <article class="card">
-        <h3>How do I appeal to a tribunal?</h3>
-        <p>After mandatory reconsideration, appeal to the Social Security and Child Support Tribunal within 1 month of the Mandatory Reconsideration Notice. Online, or with form SSCS1 by post.</p>
-        <p><a href="how-do-i-appeal-to-a-tribunal.html">Read the tribunal appeal guide</a></p>
       </article>
     </div>
   </div>

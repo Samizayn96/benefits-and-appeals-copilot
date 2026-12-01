@@ -106,12 +106,26 @@
   button,select,input,textarea{font:inherit;color:inherit}
   button,select,input:not([type="radio"]),textarea{ min-height:44px }
   .wrap{max-width:1060px;margin:0 auto;padding:0 20px}
-  /* nav */
+  /* nav: slim top bar + one grouped "All questions" menu.
+     The 12 question links live inside the menu, grouped by topic, so the
+     bar itself stays one line tall on phones and on desktop. */
   nav.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
-  nav.top .wrap{display:flex;gap:6px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
+  nav.top .wrap.nav-bar{display:flex;gap:8px;align-items:center;padding-top:10px;padding-bottom:10px}
   nav.top a{display:inline-flex;align-items:center;min-height:38px;padding:6px 12px;border-radius:999px;text-decoration:none;font-weight:600;font-size:.92rem;color:var(--ink)}
   nav.top a:hover{background:var(--teal-soft)}
-  nav.top a.cta{background:var(--teal);color:var(--teal-ink)}
+  nav.top a.cta{background:var(--teal);color:var(--teal-ink);flex:1 1 auto;min-width:0;justify-content:center}
+  .qnav-btn{display:inline-flex;align-items:center;gap:8px;flex:none;min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--teal);background:var(--panel);color:var(--teal);font-weight:700;font-size:.95rem;cursor:pointer}
+  .qnav-btn:hover{background:var(--teal-soft)}
+  .qnav-btn .qnav-icon{font-size:1.15rem;line-height:1}
+  nav.top.open .qnav-btn{background:var(--teal);color:var(--teal-ink)}
+  .qnav-panel{display:none;border-top:1px solid var(--line);background:var(--panel)}
+  nav.top.open .qnav-panel{display:block}
+  .qnav-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px 22px;padding:18px 0 20px}
+  .qnav-heading{font-family:"Bitter",Georgia,serif;font-weight:800;font-size:.98rem;color:var(--teal);margin:0 0 6px;padding:0 10px 6px;border-bottom:2px solid var(--teal)}
+  .qnav-group ul{list-style:none;margin:0;padding:0}
+  .qnav-group a{display:block;min-height:44px;padding:9px 10px;border-radius:10px;text-decoration:none;font-weight:600;font-size:.95rem;color:var(--ink);line-height:1.35}
+  .qnav-group a:hover{background:var(--teal-soft)}
+  .qnav-group a.current{background:var(--teal-soft);box-shadow:inset 4px 0 0 var(--teal);font-weight:700}
   /* hero */
   header.hero{padding:44px 0 10px}
   .kicker{font-weight:700;letter-spacing:.02em;color:var(--gold);font-size:.95rem;margin:0 0 12px}
@@ -205,9 +219,15 @@
     /* Question-links nav: one link per line, full width, on phones.
        Nav is NOT sticky on phones: the tall stacked nav must scroll away
        with the page, or it pins over the article while scrolling. */
+    /* Phone: the bar is NOT sticky, so it scrolls away with the page and
+       never pins over the article. Only the Back link and the one menu
+       button show; the grouped links appear only when the menu is opened. */
     nav.top{position:static}
-    nav.top .wrap{flex-direction:column;align-items:stretch;gap:8px}
-    nav.top a{display:flex;width:100%;min-height:44px;padding:10px 14px;white-space:normal;line-height:1.35}
+    nav.top .wrap.nav-bar{flex-wrap:nowrap;gap:8px}
+    nav.top a.cta{padding:6px 10px;font-size:.88rem}
+    .qnav-btn{padding:8px 12px;font-size:.92rem}
+    .qnav-grid{grid-template-columns:1fr;gap:16px;padding:14px 0 18px}
+    .qnav-group a{min-height:44px}
     .hero-facts{grid-template-columns:1fr}
     .grid{grid-template-columns:1fr}
     .fields{grid-template-columns:1fr}
@@ -224,13 +244,46 @@
 </head>
 <body>
 
-<nav class="top" aria-label="On this page">
-  <div class="wrap">
+<nav class="top" aria-label="All questions">
+  <div class="wrap nav-bar">
     <a href="index.html" class="cta">Back to the Benefits Copilot</a>
-    <a href="pip-mandatory-reconsideration.html">Appeal a PIP decision</a>
-    <a href="universal-credit-mandatory-reconsideration.html">Challenge a Universal Credit decision</a>
-    <a href="mandatory-reconsideration-deadline.html">Mandatory reconsideration deadline</a>
-    <a href="pip-rates-2026.html">PIP rates 2026/27</a>
+    <button type="button" class="qnav-btn" id="qnavBtn" aria-expanded="false" aria-controls="qnavPanel"><span class="qnav-icon" aria-hidden="true">&#9776;</span> All questions</button>
+  </div>
+  <div class="qnav-panel" id="qnavPanel">
+    <div class="wrap qnav-grid">
+      <div class="qnav-group">
+        <p class="qnav-heading">PIP</p>
+        <ul>
+          <li><a href="how-do-i-claim-pip.html">How do I claim PIP?</a></li>
+          <li><a href="pip-rates-2026.html" class="current" aria-current="page">PIP rates 2026/27</a></li>
+          <li><a href="can-i-get-pip-if-i-work.html">Can I get PIP if I work?</a></li>
+          <li><a href="pip-mandatory-reconsideration.html">Appeal a PIP decision</a></li>
+        </ul>
+      </div>
+      <div class="qnav-group">
+        <p class="qnav-heading">Universal Credit</p>
+        <ul>
+          <li><a href="universal-credit-rates-2026.html">How much is Universal Credit in 2026?</a></li>
+          <li><a href="universal-credit-mandatory-reconsideration.html">Challenge a Universal Credit decision</a></li>
+        </ul>
+      </div>
+      <div class="qnav-group">
+        <p class="qnav-heading">Appeals</p>
+        <ul>
+          <li><a href="mandatory-reconsideration-deadline.html">Mandatory reconsideration deadline</a></li>
+          <li><a href="how-long-does-mandatory-reconsideration-take.html">How long does mandatory reconsideration take?</a></li>
+          <li><a href="how-do-i-appeal-to-a-tribunal.html">How do I appeal to a tribunal?</a></li>
+        </ul>
+      </div>
+      <div class="qnav-group">
+        <p class="qnav-heading">Other benefits</p>
+        <ul>
+          <li><a href="what-is-attendance-allowance.html">What is Attendance Allowance?</a></li>
+          <li><a href="can-i-claim-carers-allowance.html">Can I claim Carer's Allowance?</a></li>
+          <li><a href="what-is-pension-credit.html">What is Pension Credit?</a></li>
+        </ul>
+      </div>
+    </div>
   </div>
 </nav>
 
@@ -307,5 +360,26 @@
     <p><a href="index.html">Back to the Benefits and Appeals Copilot</a></p>
   </div>
 </footer>
+
+<script>
+(function(){
+  var btn=document.getElementById('qnavBtn'), nav=document.querySelector('nav.top');
+  if(!btn||!nav) return;
+  function set(open){
+    nav.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  btn.addEventListener('click', function(){ set(!nav.classList.contains('open')); });
+  document.addEventListener('click', function(e){
+    if(nav.classList.contains('open') && !nav.contains(e.target)) set(false);
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key==='Escape' && nav.classList.contains('open')){ set(false); btn.focus(); }
+  });
+  nav.querySelectorAll('.qnav-panel a').forEach(function(a){
+    a.addEventListener('click', function(){ set(false); });
+  });
+})();
+</script>
 </body>
 </html>
